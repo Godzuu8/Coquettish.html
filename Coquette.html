@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Loraine ♡</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: 'Georgia', cursive;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at top, #ffe4ec, #f6b1c3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        padding: 16px;
+    }
+
+    .sparkle {
+        position: absolute;
+        color: rgba(255,255,255,0.8);
+        animation: float 7s linear infinite;
+    }
+
+    @keyframes float {
+        from {
+            transform: translateY(110vh) rotate(0deg);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-15vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    .card {
+        background: rgba(255,255,255,0.35);
+        backdrop-filter: blur(18px);
+        padding: clamp(24px, 6vw, 45px);
+        border-radius: 30px;
+        text-align: center;
+        width: 100%;
+        max-width: 360px;
+        box-shadow: 0 25px 45px rgba(255, 182, 193, 0.6);
+        border: 2px solid rgba(255,255,255,0.6);
+        animation: pop 0.9s ease;
+    }
+
+    @keyframes pop {
+        from { transform: scale(0.9); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    .bow {
+        font-size: clamp(32px, 10vw, 42px);
+        margin-bottom: 8px;
+    }
+
+    h1 {
+        color: #c94a6a;
+        font-size: clamp(20px, 5.5vw, 26px);
+        margin-bottom: 22px;
+        line-height: 1.2;
+    }
+
+    .buttons {
+        display: flex;
+        gap: 12px;
+        margin-top: 12px;
+    }
+
+    button {
+        flex: 1;
+        padding: clamp(10px, 3vw, 14px);
+        border-radius: 35px;
+        border: 1px solid #f3a6ba;
+        background: linear-gradient(135deg, #ffd1dc, #ffb6c1);
+        font-size: clamp(14px, 4vw, 16px);
+        color: #9b2c47;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+
+    #yes {
+        font-weight: bold;
+    }
+
+    .love {
+        display: none;
+        font-size: clamp(22px, 6vw, 30px);
+        color: #c94a6a;
+        margin-top: 22px;
+        animation: fade 1s ease forwards;
+        line-height: 1.2;
+    }
+
+    @keyframes fade {
+        from { opacity: 0; transform: scale(0.8); }
+        to { opacity: 1; transform: scale(1); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="bow">🎀</div>
+    <h1 id="question"> Loraine will u be my valentine?</h1>
+
+    <div class="buttons" id="buttons">
+        <button id="yes">yes ♡</button>
+        <button id="no">no</button>
+    </div>
+
+    <div class="love" id="love">
+        yey ♡ i love you 🎀
+    </div>
+</div>
+
+<script>
+    const yes = document.getElementById("yes");
+    const no = document.getElementById("no");
+    const love = document.getElementById("love");
+    const buttons = document.getElementById("buttons");
+    const question = document.getElementById("question");
+
+    let scale = 1;
+
+    no.addEventListener("click", () => {
+        scale += 0.25;
+        yes.style.transform = `scale(${scale})`;
+    });
+
+    yes.addEventListener("click", () => {
+        buttons.style.display = "none";
+        question.style.display = "none";
+        love.style.display = "block";
+    });
+
+    setInterval(() => {
+        const sparkle = document.createElement("div");
+        sparkle.className = "sparkle";
+        sparkle.innerHTML = "✧";
+        sparkle.style.left = Math.random() * 100 + "vw";
+        sparkle.style.fontSize = Math.random() * 18 + 12 + "px";
+        document.body.appendChild(sparkle);
+
+        setTimeout(() => sparkle.remove(), 7000);
+    }, 500);
+</script>
+
+</body>
+</html>
